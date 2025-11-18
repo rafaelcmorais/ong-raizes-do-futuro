@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xml:lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projeto de Extensão — Raízes do Futuro</title>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Manifest PWA -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#0ea5e9">
+
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800" style="font-family: 'Poppins', sans-serif;">
+
+    <!-- CABEÇALHO / BANNER -->
+    <header class="bg-green-100 text-green-900" role="banner">
+        <div class="max-w-4xl mx-auto px-4 py-16 text-center flex flex-col items-center gap-4">
+            <!-- Logo decorativa -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-20 h-20 text-green-700" viewBox="0 0 24 24"
+                fill="currentColor" aria-hidden="true" focusable="false">
+                <path
+                    d="M12 2C10 4 8 7 8 10c0 3 2 5 4 5s4-2 4-5c0-3-2-6-4-8zm-6 9c-2 1-4 3-4 6s2 5 4 6c0-3 2-6 4-6s4 3 4 6c2-1 4-3 4-6s-2-5-4-6c-1 2-3 3-4 3s-3-1-4-3z" />
+            </svg>
+
+            <h1 class="text-3xl md:text-5xl font-bold">
+                RAÍZES DO FUTURO
+            </h1>
+
+            <p class="text-lg md:text-xl font-medium text-green-800">
+                Educação ambiental e inclusão social de jovens
+            </p>
+        </div>
+    </header>
+
+    <!-- Link pular para conteúdo (Acessibilidade) -->
+    <a href="#app"
+        class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-sky-700 text-white px-3 py-2 rounded">
+        Ir para o conteúdo principal
+    </a>
+
+    <!-- NAV PRINCIPAL (LANDMARK) -->
+    <nav aria-label="Navegação principal" class="max-w-5xl mx-auto px-4 py-4">
+        <ul class="flex flex-wrap gap-4 text-sm text-green-900">
+            <li>
+                <a href="#inicio" class="hover:underline focus:outline-none focus:ring-2 focus:ring-green-500 rounded">
+                    Início
+                </a>
+            </li>
+            <li>
+                <a href="#sobre" class="hover:underline focus:outline-none focus:ring-2 focus:ring-green-500 rounded">
+                    Campanha de Doações
+                </a>
+            </li>
+            <li>
+                <a href="#contato" class="hover:underline focus:outline-none focus:ring-2 focus:ring-green-500 rounded">
+                    Necessidades
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="app" class="max-w-5xl mx-auto px-4 pb-24" role="main">
+
+        <!-- SEÇÃO HERO / APRESENTAÇÃO -->
+        <section class="py-16" aria-labelledby="titulo-pratica">
+            <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 items-center gap-10">
+                <!-- Texto -->
+                <div class="space-y-4">
+                    <h2 id="titulo-pratica" class="text-3xl md:text-4xl font-bold text-green-900">
+                        Raízes do Futuro na prática
+                    </h2>
+                    <p class="text-green-900/80 text-base md:text-lg">
+                        Nossa sede acolhe crianças e jovens em projetos de educação ambiental,
+                        hortas comunitárias e oficinas tecnológicas. Aqui, aprender é colocar a mão na terra
+                        e também no futuro.
+                    </p>
+                </div>
+
+                <!-- Fotos sobrepostas (decorativas) -->
+                <div class="relative h-80 md:h-96" aria-hidden="true">
+                    <!-- Fachada -->
+                    <div class="absolute -top-2 left-4 md:left-10 w-56 md:w-72 bg-emerald-50 rounded-xl shadow-lg
+                      border border-emerald-100 rotate-[-4deg] overflow-hidden">
+                        <img src="images/fachada.png" alt="" tabindex="-1" class="w-full h-40 md:h-52 object-cover" />
+                    </div>
+
+                    <!-- Horta -->
+                    <div class="absolute bottom-0 right-4 md:right-10 w-56 md:w-72 bg-emerald-50 rounded-xl shadow-lg
+                      border border-emerald-100 rotate-6 overflow-hidden">
+                        <img src="images/horta.png" alt="" tabindex="-1" class="w-full h-40 md:h-52 object-cover" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOAS-VINDAS / CONTADOR -->
+        <section id="inicio" aria-labelledby="sec-intro" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="sec-intro" class="text-xl font-semibold">Boas-vindas</h2>
+            <p class="mt-2">
+                Contador:
+                <strong class="text-sky-700">{{ contador }}</strong>
+            </p>
+            <button class="mt-4 inline-flex items-center gap-2 rounded-lg bg-sky-700 px-4 py-2 text-white
+               hover:bg-sky-800 focus:outline-none focus:ring-2 focus:ring-sky-400" aria-label="Somar um ao contador"
+                @click="contador++">
+                Somar +1
+            </button>
+        </section>
+
+        <!-- CAMPANHA DE DOAÇÕES -->
+        <section id="sobre" aria-labelledby="doacoes" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="doacoes" class="text-xl font-semibold">Campanha de Doações</h2>
+            <p class="mt-2">
+                Total de doações simuladas:
+                <strong class="text-sky-700">R$ {{ doacoes }}</strong>
+            </p>
+            <div class="mt-4 flex gap-2">
+                <button class="rounded bg-sky-700 px-3 py-2 text-white hover:bg-sky-800
+                 focus:outline-none focus:ring-2 focus:ring-sky-400" @click="doacoes += 10"
+                    aria-label="Adicionar 10 reais">
+                    + R$10
+                </button>
+                <button class="rounded bg-slate-200 px-3 py-2 hover:bg-slate-300
+                 focus:outline-none focus:ring-2 focus:ring-sky-400" @click="doacoes = 0" aria-label="Zerar valor">
+                    Zerar
+                </button>
+            </div>
+        </section>
+
+        <!-- NECESSIDADES PRIORITÁRIAS -->
+        <section id="contato" aria-labelledby="necessidades" class="bg-white rounded-xl shadow p-6 mt-6">
+            <h2 id="necessidades" class="text-xl font-semibold">Necessidades Prioritárias</h2>
+            <ul class="mt-3 space-y-2">
+                <li v-for="item in itens" :key="item.id" class="flex items-center gap-3">
+                    <input type="checkbox" :id="'i'+item.id" v-model="item.ok"
+                        class="h-5 w-5 rounded border-slate-300 focus:ring-2 focus:ring-sky-400"
+                        :aria-describedby="'d'+item.id">
+                    <label :for="'i'+item.id" class="font-medium">
+                        {{ item.nome }}
+                    </label>
+                    <small :id="'d'+item.id" class="text-slate-500">
+                        prioridade {{ item.prioridade }}
+                    </small>
+                </li>
+            </ul>
+        </section>
+
+        <!-- BOTÃO DE AGRADECIMENTO -->
+        <section class="mt-6 bg-white rounded-xl shadow p-6">
+            <h2 class="text-xl font-semibold">Mensagem de agradecimento</h2>
+            <p class="mt-2 text-slate-600">
+                Clique no botão abaixo para enviar um agradecimento simbólico à ONG.
+            </p>
+            <button @click="agradecer = !agradecer" aria-label="Enviar agradecimento" :aria-pressed="agradecer" class="mt-4 bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800
+               focus:outline-none focus:ring-2 focus:ring-green-500">
+                {{ agradecer ? 'Obrigado pela ajuda!' : 'Enviar agradecimento' }}
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto px-4 py-8 text-sm text-slate-500" role="contentinfo">
+        <p>2025 — Projeto de Extensão Front-end • ONG Raízes do Futuro</p>
+    </footer>
+
+    <!-- Vue 3 (CDN, produção) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <!-- App -->
+    <script src="main.js"></script>
+
+    <!-- Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+</body>
+
+</html>
